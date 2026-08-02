@@ -1,0 +1,56 @@
+body{
+    background-color: #f7f3f3;
+}
+h1{
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 5px;
+    color: rgb(45, 45, 45);
+}
+.parent1{
+    display: grid;
+    grid-template-columns: 300px 300px;
+    justify-content: space-around;
+    gap: 50px;
+    width: 600px;
+    margin: auto;
+    height: auto;
+}
+.child1{
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 2px 2px 5px black;
+    text-align: center;
+    padding: 10px;
+}
+.child1:hover{
+    transform: scale(1.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 6px 6px 15px rgba(0,0,0,0.4);
+}
+.ig1{
+    width: 200px;
+    height: 200px;
+}
+.ig2{
+    width: 200px;
+    height: 300px;
+}
+.btn{
+    padding: 10px;
+    background-color: rgb(44, 161, 44);
+    border: none;
+    border-radius: 5px;
+    margin: 5px;
+    color: white;
+    font-size: 20px;
+}
+.btn:hover{
+    transform: scale(1.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+h4{
+    text-transform: uppercase;
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="inquiry.css">
+  <link rel="stylesheet" href="background.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Inquiry Form</title>
+</head>
+<body>
+  <div class="logo">
+    <nav>
+      <ul>
+        <li><a class="nav" href="main.html" target="_parent"><b>Home</b></a></li>
+        <li><a class="nav" href="products.html" target="_parent"><b>Products</b></a></li>
+        <li><a class="nav" href="about_us.html" target="_parent"><b>About Us</b></a></li>
+        <li><a class="nav" href="contact_us.html" target="_parent"><b>Contact</b></a></li>
+      </ul>
+      <img src="logo.jpeg" alt="Revolve Agro">
+    </nav>
+    <h1>Inquiry Form</h1>
+    <p>"Plant your inquiry, reap solutions."</p>
+  </div>
+  <br> <br>
+  <div class="form-container">
+    <div class="heading">
+      <img src="logo.jpeg" alt="Revolve Agro">
+      <h2>Inquiry Form</h2>
+    </div>
+    <form id="inquiryForm">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="tel" id="mobile" placeholder="Mobile No" required>
+      <select id="product" required>
+        <option value="">-- Select Product --</option>
+        <option>Hustler Magnesium</option>
+        <option>Hustler Calcium</option>
+        <option>Hustler Combi</option>
+        <option>Revo Fe HEDP-17</option>
+        <option>Revo Bud</option>
+        <option>Hustler Ferrous</option>
+        <option>Hustler Manganese</option>
+        <option>Hustler Zinc</option>
+        <option>Hustler Mix</option>
+        <option>N-32</option>
+        <option>Revo Cane</option>
+        <option>Revo Boost</option>
+        <option>Revo Growth</option>
+        <option>Revo Sil</option>
+        <option>Reno Spread</option>
+        <option>Revo Zinco</option>
+        <option>Zinc Glucon</option>
+        <option>Zinc Glymax</option>
+        <option>Revo Phos</option>
+        <option>Revo Speed</option>
+        <option>Hustler Cal II</option>
+        <option>Hustler Boro</option>
+        <option>Cal Glymax</option>
+        <option>Boro Glymax</option>
+      </select>
+      <textarea id="message" rows="6" cols="10" placeholder="Message/Inquiry Details" required></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+    <div id="response"></div>
+  </div>
+  <br><br>
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <img src="logo.jpeg" alt="Revolve Agro Logo" class="footer-logo">
+        <h3>Revolve Agro</h3>
+        <p><strong>Grow | Better | Crops</strong></p>
+        <p>Leading the way in sustainable agriculture with innovative fertilizer solutions for a greener tomorrow.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick links</h3>
+        <ul class="footer-links">
+          <li><a href="main.html" target="_parent">Home</a></li>
+          <li><a href="about_us.html" target="_parent">About Us</a></li>
+          <li><a href="contact_us.html" target="_parent">Contact</a></li>
+          <li><a href="products.html" target="_parent">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Email: <a id="mail" href="mailto:revolveagro@gmail.com">revolveagro@gmail.com</a></p>
+        <p>Phone: +91 7397820357</p>
+        <p>Address: Survey No 1122A1, Plot No 3, Shinde Farm, Vruli Devachi, Tal-Haveli, Dist-Pune, 412308</p>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <p class="social-icons">
+          <a href="main.html" target="_parent"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="main.html" target="_parent"><i class="fa-brands fa-instagram"></i></a>
+          <a href="main.html" target="_parent"><i class="fa-brands fa-twitter"></i></a>
+          <a href="main.html" target="_parent"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="main.html" target="_parent"><i class="fa-brands fa-youtube"></i></a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Revolve Agro. All Rights Reserved. | Designed for Sustainable Growth</p>
+    </div>
+  </footer>
+  <script>
+    const form = document.getElementById('inquiryForm');
+    const response = document.getElementById('response');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const product = document.getElementById('product').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (name && email && mobile && product && message) {
+        const adminNumber = "917397820357"; 
+
+        const rawMessage = `New Inquiry:\nName: ${name}\nEmail: ${email}\nMobile: ${mobile}\nProduct: ${product}\nMessage: ${message}`;
+        const whatsappMessage = encodeURIComponent(rawMessage);
+
+        const whatsappURL = `https://wa.me/${adminNumber}?text=${whatsappMessage}`;
+        window.open(whatsappURL, "_blank");
+
+        response.style.color = "green";
+        response.textContent = `Thank you, ${name}! Redirecting to WhatsApp...`;
+        form.reset();
+      } else {
+        response.style.color = "red";
+        response.textContent = "Please fill out all fields.";
+      }
+    });
+  </script>
+</body>
+</html>
